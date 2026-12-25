@@ -1,0 +1,40 @@
+@font-face { font-family: Schola; src: url(../schola-regular.woff) format("woff"); font-display: swap; }
+@font-face { font-family: Schola; src: url(../schola-italic.woff) format("woff"); font-style: italic; font-display: swap; }
+@font-face { font-family: Schola; src: url(../schola-bold.woff) format("woff"); font-weight: 700; font-display: swap; }
+
+/* The colours of the cargo and of the fire. */
+:root { --hop: #d3da9f; --ink: #1d210c; --rust: #8f2f14; color-scheme: light; }
+
+* { box-sizing: border-box; }
+html { background: var(--hop); color: var(--ink); }
+body { margin: 0; font: 1.1875rem/1.65 Schola, "Century Schoolbook", Georgia, serif; font-feature-settings: "onum", "pnum"; }
+main { max-width: 68rem; margin: 0 auto; padding: 2rem clamp(1.25rem, 5vw, 4rem) 5rem; }
+p { max-width: 37rem; margin: 0 0 1.1rem; text-wrap: pretty; }
+a { color: inherit; text-underline-offset: .2em; }
+a:hover { color: var(--rust); }
+:focus-visible { outline: 3px solid var(--rust); outline-offset: 4px; }
+
+nav { display: flex; flex-wrap: wrap; gap: .5rem 2rem; font-size: 1rem; }
+h1 { margin: 4rem 0 1rem; font-size: clamp(3rem, 10vw, 7.5rem); line-height: .95; letter-spacing: -.02em; font-style: italic; font-weight: 400; color: var(--rust); }
+.sub { font-size: 1.4rem; line-height: 1.4; margin-bottom: 3rem; }
+h2 { margin: 3.5rem 0 1rem; font-size: clamp(1.6rem, 3.4vw, 2.2rem); line-height: 1.2; text-wrap: balance; }
+
+figure { margin: 3rem 0; }
+svg, img { display: block; width: 100%; height: auto; }
+svg text { font-family: Schola, Georgia, serif; }
+figcaption { margin-top: 1rem; font-size: 1rem; font-style: italic; max-width: 37rem; }
+
+/* The letters are those of the drawing. */
+dl { max-width: 37rem; margin: 1.5rem 0 2.5rem; padding-left: 2.5rem; }
+dt { font-weight: 700; position: relative; }
+dt b { position: absolute; left: -2.5rem; }
+dd { margin: 0 0 1rem; }
+.boy dt, .boy b { color: var(--rust); }
+.boy dd p:last-child { margin-bottom: 0; }
+
+.ledger { margin-top: 7rem; }
+ol { list-style: none; margin: 2rem 0 0; padding: 0; columns: 13rem; column-gap: 2.5rem; font-size: .9375rem; line-height: 1.75; }
+li { break-inside: avoid; padding-left: 3.4em; text-indent: -3.4em; }
+li b { display: inline-block; width: 3.4em; text-indent: 0; font-weight: 400; font-feature-settings: "lnum", "tnum"; }
+
+footer { margin-top: 6rem; font-size: 1rem; }

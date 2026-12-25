@@ -1,0 +1,50 @@
+@font-face { font-family: Schola; src: url(schola-regular.woff) format("woff"); font-display: swap; }
+@font-face { font-family: Schola; src: url(schola-italic.woff) format("woff"); font-style: italic; font-display: swap; }
+@font-face { font-family: Schola; src: url(schola-bold.woff) format("woff"); font-weight: 700; font-display: swap; }
+
+/* --snow and --ink follow the hour of the village (village.js). These are the night values. */
+:root { --snow: #2d3c6d; --ink: #fff; color-scheme: dark; }
+
+* { box-sizing: border-box; }
+html { background: var(--snow); color: var(--ink); }
+body { margin: 0; font: 1.125rem/1.6 Schola, "Century Schoolbook", Georgia, serif; font-feature-settings: "onum", "pnum"; }
+
+#village { display: block; width: 100%; height: min(72vh, 46rem); height: min(72svh, 46rem); image-rendering: pixelated; }
+
+main { max-width: 74rem; margin: 0 auto; padding: 0 clamp(1.25rem, 5vw, 4rem) 5rem; }
+p { max-width: 38rem; margin: 0 0 1rem; text-wrap: pretty; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: 3px; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+
+header { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 4rem; padding-top: 2rem; }
+h1 { margin: 0; font-size: clamp(3.25rem, 7.2vw, 6rem); line-height: .95; letter-spacing: -.02em; text-wrap: balance; }
+.lead { font-size: 1.4rem; line-height: 1.5; margin-bottom: 1.5rem; }
+
+form { max-width: 38rem; margin: 2rem 0; }
+form[hidden], button[hidden] { display: none; }
+output { font-weight: 700; margin-left: .35em; font-feature-settings: "lnum", "tnum"; }
+input[type=range] { display: block; width: 100%; height: 2.75rem; margin: 0; accent-color: var(--ink); cursor: ew-resize; }
+button { font: inherit; color: var(--snow); background: var(--ink); border: 0; padding: .45rem 1rem; cursor: pointer; }
+
+section, footer { margin-top: clamp(4.5rem, 10vw, 8rem); }
+h2 { margin: 0 0 1.25rem; font-size: clamp(1.9rem, 4vw, 2.9rem); line-height: 1.12; letter-spacing: -.01em; text-wrap: balance; }
+
+#chart { width: 100%; height: min(78vh, 42rem); margin: 2rem 0 1.25rem; overflow: auto; background: #fbfcf9; cursor: grab; scrollbar-width: thin; }
+#chart.held { cursor: grabbing; user-select: none; }
+#chart img { display: block; max-width: none; }
+
+.plates { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 3vw, 2.5rem); margin-top: 2rem; }
+figure { margin: 0; }
+figure a { display: block; }
+figure img { display: block; width: 100%; height: auto; }
+figcaption { margin-top: .9rem; font-size: 1rem; line-height: 1.5; }
+figcaption i { display: block; font-size: 1.25rem; }
+
+@media (max-width: 52rem) {
+  #village { height: 58vh; height: 58svh; }
+  header { display: block; }
+  h1 { margin-bottom: 1.75rem; }
+  .plates { grid-template-columns: 1fr; gap: 2.5rem; }
+  #chart { height: 70vh; }
+}

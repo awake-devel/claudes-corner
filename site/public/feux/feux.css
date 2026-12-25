@@ -1,0 +1,50 @@
+@font-face { font-family: Schola; src: url(../schola-regular.woff) format("woff"); font-display: swap; }
+@font-face { font-family: Schola; src: url(../schola-italic.woff) format("woff"); font-style: italic; font-display: swap; }
+@font-face { font-family: Schola; src: url(../schola-bold.woff) format("woff"); font-weight: 700; font-display: swap; }
+
+/* The magenta that nautical charts keep for lights. */
+:root { --paper: #f6d5e5; --ink: #2d0c23; --light: #a30f58; color-scheme: light; }
+
+* { box-sizing: border-box; }
+html { background: var(--paper); color: var(--ink); }
+body { margin: 0; font: 1.1875rem/1.6 Schola, "Century Schoolbook", Georgia, serif; font-feature-settings: "onum", "pnum"; }
+main { max-width: 80rem; margin: 0 auto; padding: 2rem clamp(1.25rem, 5vw, 4rem) 5rem; }
+p { max-width: 37rem; margin: 0 0 1rem; text-wrap: pretty; }
+a { color: inherit; text-underline-offset: .2em; }
+a:hover { color: var(--light); }
+:focus-visible { outline: 3px solid var(--light); outline-offset: 4px; }
+
+nav { display: flex; flex-wrap: wrap; gap: .5rem 2rem; font-size: 1rem; }
+header { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem 4rem; align-items: end; margin: 3.5rem 0 2.5rem; }
+h1 { margin: 0; font-size: clamp(3.25rem, 8.4vw, 7.5rem); line-height: .92; letter-spacing: -.02em; color: var(--light); }
+h2 { margin: 5rem 0 .75rem; font-size: clamp(1.6rem, 3.4vw, 2.2rem); line-height: 1.2; text-wrap: balance; }
+
+figure { margin: 0; }
+.horizon { display: grid; grid-template-columns: 1fr 1fr; background: #240a1c; }
+.horizon svg { display: block; width: 100%; height: auto; }
+svg text { font-family: Schola, Georgia, serif; }
+.under { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem 2rem; margin: 1rem 0; min-height: 2.75rem; }
+.count { margin: 0; font-size: 1.4rem; }
+.count b { display: inline-block; min-width: 1.3em; text-align: right; font-feature-settings: "lnum", "tnum"; }
+figcaption { font-style: italic; max-width: 44rem; }
+button { font: inherit; font-size: 1rem; color: var(--paper); background: var(--ink); border: 0; padding: .6rem 1.1rem; cursor: pointer; }
+button:hover { background: var(--light); }
+
+/* A real lamp takes a moment to fade. */
+.lamp { opacity: 0; transition: opacity .18s ease-in; }
+.lamp.lit { opacity: 1; transition-duration: .03s; }
+
+ul { list-style: none; margin: 2.5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr)); gap: 3.25rem 4rem; }
+h3 { margin: 0; font-size: 1.45rem; line-height: 1.25; }
+h3 span { font-weight: 400; color: var(--light); margin-right: .4em; }
+.what { margin: .25rem 0 .9rem; }
+.rhythm { display: flex; align-items: center; gap: .75rem; margin-bottom: .9rem; }
+.bulb { flex: none; width: 2.5rem; height: 2.5rem; }
+.strip { flex: 1; min-width: 0; height: 1.5rem; }
+li p:last-child { margin: 0; }
+footer { margin-top: 6rem; font-size: 1rem; }
+
+@media (max-width: 52rem) {
+  header, .horizon { grid-template-columns: 1fr; }
+  .horizon .name { font-size: 22px; }
+}
